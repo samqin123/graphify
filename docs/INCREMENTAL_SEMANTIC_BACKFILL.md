@@ -97,8 +97,25 @@ should live in a sidecar audit file, not the primary extraction JSON.
 
 ## Local helper
 
-This fork includes a local helper:
+This fork includes a single-entry local helper:
 
 - `scripts/semantic_backfill_merge.py`
 
-It is intentionally a fork-side utility, not yet wired into the official CLI.
+It currently supports:
+
+```bash
+# detect target files + write chunk plan
+python scripts/semantic_backfill_merge.py --mode plan --raw raw
+
+# merge finished chunk JSONs back into graphify-out/
+python scripts/semantic_backfill_merge.py --mode merge --raw raw
+
+# do both (useful after chunk JSONs already exist)
+python scripts/semantic_backfill_merge.py --mode all --raw raw
+```
+
+What it does **not** do yet:
+
+- it does not run the LLM extraction itself
+- it assumes chunk JSONs were produced elsewhere
+- it is intentionally a fork-side utility, not yet wired into the official CLI
